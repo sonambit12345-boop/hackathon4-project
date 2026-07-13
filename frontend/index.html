@@ -1,0 +1,211 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postman Lite — API Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1>Postman<span>Lite</span></h1>
+        <p>Test your API</p>
+      </div>
+    </div>
+
+    <div class="env-picker">
+      <label for="env-select">ENV</label>
+      <select id="env-select" data-testid="env-select"></select>
+      <button id="btn-manage-env" class="ghost-btn" data-testid="manage-env-btn">Manage</button>
+    </div>
+
+    <div class="topbar-meta">
+      <span class="status-pill" id="proxy-status" data-testid="proxy-status">
+        <span class="dot"></span> proxy: <b id="proxy-status-label">checking…</b>
+      </span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <section class="side-section">
+        <div class="side-head">
+          <h2>Collections</h2>
+          <button id="btn-new-collection" class="mini-btn" data-testid="new-collection-btn">+ New</button>
+        </div>
+        <div id="collections-list" class="collection-list" data-testid="collections-list">
+          <!-- injected by JS -->
+        </div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-head">
+          <h2>Environment</h2>
+          <button id="btn-add-var" class="mini-btn" data-testid="add-var-btn">+ Var</button>
+        </div>
+        <div id="env-vars-list" class="env-list" data-testid="env-vars-list">
+          <!-- injected by JS -->
+        </div>
+        <p class="hint">Reference with <code>{VAR_NAME}</code> in URL, headers, params & body.</p>
+      </section>
+
+      <div class="sidebar-foot">
+        <span>v1.0 · localStorage</span>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <!-- Request Builder -->
+      <section class="request-card">
+        <div class="request-row">
+          <select id="method-select" class="method-select" data-testid="method-select">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+            <option value="QUERY">QUERY</option>
+            <option value="HEAD">HEAD</option>
+            <option value="OPTIONS">OPTIONS</option>
+          </select>
+
+          <input
+            id="url-input"
+            class="url-input"
+            type="text"
+            placeholder="https://api.example.com/v1/things  —  or use {BASE_URL}/things"
+            data-testid="url-input"
+            spellcheck="false"
+            autocomplete="off"
+          />
+
+          <button id="btn-send" class="send-btn" data-testid="send-btn">
+            <span>Send</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+          </button>
+
+          <button id="btn-save" class="ghost-btn" data-testid="save-request-btn">Save</button>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="params" data-testid="tab-params" role="tab">Params</button>
+          <button class="tab" data-tab="headers" data-testid="tab-headers" role="tab">Headers</button>
+          <button class="tab" data-tab="body" data-testid="tab-body" role="tab">Body</button>
+        </div>
+
+        <!-- PARAMS TAB -->
+        <div class="tab-panel active" id="panel-params" data-testid="panel-params">
+          <div class="kv-head">
+            <span>Key</span><span>Value</span><span></span>
+          </div>
+          <div id="params-rows" class="kv-rows" data-testid="params-rows"></div>
+          <button id="btn-add-param" class="add-row" data-testid="add-param-btn">+ Add param</button>
+        </div>
+
+        <!-- HEADERS TAB -->
+        <div class="tab-panel" id="panel-headers" data-testid="panel-headers">
+          <div class="kv-head">
+            <span>Key</span><span>Value</span><span></span>
+          </div>
+          <div id="headers-rows" class="kv-rows" data-testid="headers-rows"></div>
+          <button id="btn-add-header" class="add-row" data-testid="add-header-btn">+ Add header</button>
+        </div>
+
+        <!-- BODY TAB -->
+        <div class="tab-panel" id="panel-body" data-testid="panel-body">
+          <div class="body-controls">
+            <label class="radio">
+              <input type="radio" name="body-type" value="none" checked data-testid="body-type-none" /> none
+            </label>
+            <label class="radio">
+              <input type="radio" name="body-type" value="json" data-testid="body-type-json" /> JSON
+            </label>
+            <label class="radio">
+              <input type="radio" name="body-type" value="text" data-testid="body-type-text" /> text
+            </label>
+            <label class="radio">
+              <input type="radio" name="body-type" value="form" data-testid="body-type-form" /> form-data
+            </label>
+            <span class="body-hint" id="body-hint">Body disabled</span>
+          </div>
+
+          <textarea
+            id="body-textarea"
+            class="body-textarea"
+            placeholder='{ "hello": "world" }'
+            spellcheck="false"
+            data-testid="body-textarea"
+          ></textarea>
+
+          <div id="body-form" class="kv-rows form-rows hidden" data-testid="body-form-rows"></div>
+          <button id="btn-add-form" class="add-row hidden" data-testid="add-form-row-btn">+ Add field</button>
+        </div>
+      </section>
+
+      <!-- Response Viewer -->
+      <section class="response-card" data-testid="response-card">
+        <div class="response-head">
+          <h3>Response</h3>
+          <div class="response-metrics">
+            <div class="metric" data-testid="metric-status">
+              <span class="metric-label">Status</span>
+              <span class="metric-value" id="metric-status-val">—</span>
+            </div>
+            <div class="metric" data-testid="metric-time">
+              <span class="metric-label">Time</span>
+              <span class="metric-value" id="metric-time-val">—</span>
+            </div>
+            <div class="metric" data-testid="metric-size">
+              <span class="metric-label">Size</span>
+              <span class="metric-value" id="metric-size-val">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="response-tabs">
+          <button class="rtab active" data-rtab="body" data-testid="rtab-body">Body</button>
+          <button class="rtab" data-rtab="headers" data-testid="rtab-headers">Headers</button>
+        </div>
+
+        <div class="response-panel active" id="rpanel-body">
+          <pre class="response-pre"><code id="response-body" data-testid="response-body">// Fire a request to see the response here.</code></pre>
+        </div>
+
+        <div class="response-panel" id="rpanel-headers">
+          <pre class="response-pre"><code id="response-headers" data-testid="response-headers">—</code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ MODAL (Environment / Save) ============ -->
+  <div id="modal" class="modal hidden" data-testid="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Title</h3>
+        <button id="modal-close" class="mini-btn" data-testid="modal-close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="modal-cancel" class="ghost-btn" data-testid="modal-cancel">Cancel</button>
+        <button id="modal-ok" class="send-btn" data-testid="modal-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" data-testid="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
