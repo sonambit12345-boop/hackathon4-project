@@ -77,4 +77,4 @@ Observation: Create successful: /app/postman-lite/README.md
 
 ## Home Page
 
-![Home Page](images/home.png)
+![Home Page](images/homepage.png)
