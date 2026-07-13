@@ -57,24 +57,6 @@ The application also supports request collections, environment variables, respon
 
 ---
 
-### 🌍 Environment Variables
-
-Supports reusable variables such as
-
-```text
-{BASE_URL}
-```
-
-or
-
-```text
-{{BASE_URL}}
-```
-
-which are automatically replaced before sending requests.
-
----
-
 ### 📊 Response Viewer
 
 Displays
