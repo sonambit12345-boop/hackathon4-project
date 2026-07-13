@@ -41,7 +41,7 @@ python3 -m http.server 5173
 - 4xx / 5xx responses handled gracefully — proxy never crashes
 - Live proxy health indicator in the top bar
 
-## How the proxy works (30-second pitch for judges)
+## How the proxy works
 
 Browsers cannot freely call arbitrary third-party APIs from the frontend because
 of CORS. Postman Lite ships a tiny **Express proxy** at `/api/proxy` that acts
@@ -73,11 +73,8 @@ as a trusted middleman:
 Observation: Create successful: /app/postman-lite/README.md
 
 
+# Postman Lite
 
+## Home Page
 
-
-
-
-
-
-Action: file_editor create /app/postman-lite/frontend/index.html --file-text "-----> html me sabse upar tha
+![Home Page](images/home.png)
