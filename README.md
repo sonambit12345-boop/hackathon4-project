@@ -76,5 +76,17 @@ Observation: Create successful: /app/postman-lite/README.md
 # Postman Lite
 
 ## Home Page
-
 ![Home Page](images/homepage.png)
+
+## Get Method Response
+![Get Method Response](images/getMethod.png)
+
+## Post Method Response
+![Post Method Response](images/postMethod.png)
+
+## Query Method Response
+![Query Method Response](images/QueryMethod.png)
+
+## Delete Method And Response
+![Delete Method And Response](images/delete.png)
+![Delete Method And Response](images/delete2.png)
