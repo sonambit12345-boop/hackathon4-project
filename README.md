@@ -1,76 +1,326 @@
+# 🚀 Postman Lite – API Testing Playground
 
-# Postman Lite
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge)
 
-A lightweight, browser-based API testing playground built for a hackathon.
-Node.js/Express proxy backend + Vanilla JS/HTML/CSS frontend. **No database.**
+A lightweight **Postman-inspired API testing tool** built using **Vanilla JavaScript**, **Node.js**, and **Express.js**. It allows developers to create, send, save, and manage HTTP requests through an intuitive interface while bypassing browser CORS restrictions using a backend proxy server.
 
-## Structure
+---
 
+## 📖 Overview
+
+Postman Lite provides a modern API testing experience directly in the browser.
+
+The frontend allows users to construct API requests with custom methods, headers, query parameters, and request bodies. Since browsers restrict direct cross-origin requests, an Express.js proxy server forwards requests securely to external APIs and returns the response back to the frontend.
+
+The application also supports request collections, environment variables, response visualization, JSON syntax highlighting, and local persistence using LocalStorage.
+
+---
+
+## ✨ Features
+
+### 🌐 API Request Builder
+
+- GET
+- POST
+- PUT
+- PATCH
+- DELETE
+- HEAD
+- OPTIONS
+- QUERY
+
+---
+
+### 📦 Request Configuration
+
+- Custom API URL
+- Query Parameters
+- Request Headers
+- JSON Body
+- Plain Text Body
+- Form Data
+
+---
+
+### 📁 Collections
+
+- Create collections
+- Save requests
+- Load saved requests
+- Delete requests
+- Delete collections
+
+---
+
+### 🌍 Environment Variables
+
+Supports reusable variables such as
+
+```text
+{BASE_URL}
 ```
-postman-lite/
-├── backend/
-│   ├── package.json
-│   └── server.js       # Express proxy on port 5000
-└── frontend/
-    ├── index.html      # Dark developer-themed dashboard
-    ├── styles.css
-    └── app.js          # Request builder + localStorage persistence
+
+or
+
+```text
+{{BASE_URL}}
 ```
 
-## Run it
+which are automatically replaced before sending requests.
+
+---
+
+### 📊 Response Viewer
+
+Displays
+
+- Response Body
+- Response Headers
+- Status Code
+- Response Time
+- Response Size
+
+---
+
+### 🎨 Developer Experience
+
+- JSON Syntax Highlighting
+- Dark Theme UI
+- Toast Notifications
+- Modal Dialogs
+- Responsive Layout
+- Automatic Content-Type Detection
+
+---
+
+### 💾 Local Persistence
+
+Uses browser LocalStorage to store
+
+- Collections
+- Requests
+- Environments
+- Active Environment
+
+No database required.
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+               Browser
+                   │
+                   ▼
+        Postman Lite Frontend
+      (HTML + CSS + JavaScript)
+                   │
+         POST /api/proxy
+                   │
+                   ▼
+      Express.js Proxy Server
+          (Node.js + Axios)
+                   │
+                   ▼
+         External REST APIs
+```
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- HTML5
+- CSS3
+- Vanilla JavaScript (ES6)
+
+### Backend
+
+- Node.js
+- Express.js
+- Axios
+- CORS
+
+### Storage
+
+- Browser LocalStorage
+
+---
+
+## 📂 Project Structure
+
+```text
+Postman-Lite/
+│
+├── index.html
+├── style.css
+├── app.js
+├── server.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### Clone Repository
 
 ```bash
-# 1. Backend
-cd backend
-npm install
-npm start                  # http://localhost:5000
-
-# 2. Frontend (any static server, or just open the file)
-cd ../frontend
-python3 -m http.server 5173
-# then open http://localhost:5173
+git clone https://github.com/your-username/postman-lite.git
 ```
 
-## Feature checklist
+Go inside the project
 
-- HTTP methods: **GET / POST / PUT / PATCH / DELETE / QUERY** (+ HEAD, OPTIONS)
-- Request builder with Params / Headers / Body tabs (JSON, text, form-data)
-- Response viewer with **status, response time (ms), response size, syntax-highlighted JSON**
-- **Collections** and **Environment Variables** persisted to `localStorage`
-- `{VAR_NAME}` substitution in URL, headers, params and body
-- 4xx / 5xx responses handled gracefully — proxy never crashes
-- Live proxy health indicator in the top bar
+```bash
+cd postman-lite
+```
 
-## How the proxy works
+Install dependencies
 
-Browsers cannot freely call arbitrary third-party APIs from the frontend because
-of CORS. Postman Lite ships a tiny **Express proxy** at `/api/proxy` that acts
-as a trusted middleman:
+```bash
+npm install
+```
 
-1. The frontend collects the user's inputs (method, URL, headers, body, params)
-   and substitutes `{VAR}` placeholders using the active environment.
-2. It POSTs the resulting envelope to `http://localhost:5000/api/proxy`.
-3. The proxy forwards the request via **axios**, timing it with
-   `Date.now()` before and after the call, and computing the byte size of the
-   raw response body.
-4. It uses `validateStatus: () => true` so 4xx/5xx don't throw — the real
-   status and body are returned verbatim.
-5. The frontend renders status, time, size and the pretty-printed, syntax-
-   highlighted response.
+---
 
-## Talking points
+## ▶️ Run Backend
 
-- **No database rule:** persistence is 100% `localStorage`. State survives
-  refreshes; no backend writes.
-- **QUERY method:** explicitly listed in the allowed methods array and passed
-  through to axios, which forwards the verb literally.
-- **Modular code:** backend is a single ~90 LOC file with one endpoint;
-  frontend is split into clear sections (state, DOM, KV rows, request build,
-  response render, collections, environments).
-- **Graceful failures:** network errors and unreachable proxy are caught and
-  surfaced in the UI, never crash the server or the page.
-"
-Observation: Create successful: /app/postman-lite/README.md
+```bash
+node server.js
+```
+
+Server starts at
+
+```text
+http://localhost:5000
+```
+
+---
+
+## ▶️ Run Frontend
+
+Open
+
+```text
+index.html
+```
+
+using **Live Server** in VS Code or any local development server.
+
+---
+
+## 🔗 Backend API
+
+### Health Check
+
+```http
+GET /api/health
+```
+
+Returns
+
+```json
+{
+  "status": "ok",
+  "service": "postman-lite-proxy"
+}
+```
+
+---
+
+### Proxy Endpoint
+
+```http
+POST /api/proxy
+```
+
+Example Request
+
+```json
+{
+  "url": "https://jsonplaceholder.typicode.com/posts",
+  "method": "GET",
+  "headers": {},
+  "params": {},
+  "body": null
+}
+```
+
+Example Response
+
+```json
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {},
+  "data": {},
+  "timeMs": 142,
+  "sizeBytes": 1180
+}
+```
+
+---
+
+## 🚀 Future Improvements
+
+- Authentication Support
+- OAuth 2.0
+- Bearer Tokens
+- GraphQL Support
+- WebSocket Testing
+- File Upload Requests
+- Import/Export Collections
+- Request History
+- cURL Import
+- Code Snippet Generator
+- Environment Export
+- Folder-Based Collections
+- Theme Switcher
+- Request Runner
+
+---
+
+## 💡 Learning Outcomes
+
+This project demonstrates practical knowledge of
+
+- REST APIs
+- HTTP Methods
+- Express.js
+- Axios
+- CORS Handling
+- Vanilla JavaScript
+- State Management
+- Local Storage
+- JSON Processing
+- DOM Manipulation
+- Responsive UI Design
+- Asynchronous Programming
+
+---
+
+
+## 👨‍💻 Author
+
+**Sonam Kumari**
+
+GitHub
+
+https://github.com/sonambit12345-boop
+
+LinkedIn
+
+https://linkedin.com/in/sonam-kumari-1ab9b433a
+
+---
 
 
 # Postman Lite
