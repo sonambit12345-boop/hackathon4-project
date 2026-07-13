@@ -1,5 +1,5 @@
 
-Action: file_editor create /app/postman-lite/README.md --file-text "# Postman Lite
+# Postman Lite
 
 A lightweight, browser-based API testing playground built for a hackathon.
 Node.js/Express proxy backend + Vanilla JS/HTML/CSS frontend. **No database.**
